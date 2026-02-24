@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Prajakta ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* 🌌 stars background */
+#stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:transparent;
+  z-index:-1;
+}
+
+/* 🎬 intro */
+#intro{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:32px;
+  letter-spacing:3px;
+  background:black;
+}
+
+/* main */
+#main{
+  display:none;
+  padding:20px;
+  min-height:100vh;
+  background:radial-gradient(circle at center,#1a001f,#000);
+}
+
+.container{
+  max-width:650px;
+  margin:auto;
+  padding:30px;
+  background:rgba(255,255,255,0.06);
+  border-radius:20px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 0 50px rgba(255,0,90,0.5);
+}
+
+h1{
+  font-size:36px;
+  text-shadow:0 0 20px #ff4d6d;
+}
+
+.photo{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  object-fit:cover;
+  margin:25px 0;
+  border:4px solid #ff4d6d;
+  box-shadow:0 0 25px rgba(255,77,109,0.8);
+}
+
+#typeText{
+  font-size:20px;
+  line-height:1.8;
+  min-height:140px;
+}
+
+button{
+  margin-top:25px;
+  padding:14px 32px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d6d,#ff758f);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{ transform:scale(1.1); }
+
+#finalMessage{
+  display:none;
+  font-size:24px;
+  margin-top:25px;
+  animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:floatUp linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- 🎵 music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎬 intro -->
+<div id="intro">
+  Prajakta साठी काही खास… ❤️
+</div>
+
+<!-- 🎥 main -->
+<div id="main">
+<div class="container">
+
+<h1>Hi Prajakta ❤️</h1>
+
+<img src="prajakta.jpg" class="photo">
+
+<p id="typeText"></p>
+
+<button onclick="showFinal()">Continue 💌</button>
+
+<div id="finalMessage">
+काहीही pressure नाही…<br><br>
+<strong>तुला माझ्यासोबत कॉफी डेटला यायला आवडेल का?</strong> ☕🌸<br><br>
+— Shubham ❤️
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* 🌌 stars animation */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<120;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5
+  });
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* 🎬 intro timing */
+setTimeout(()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+  typeWriter();
+},3000);
+
+/* ⌨️ Marathi + English typewriter */
+const text=`आपण फक्त एकदाच भेटलो आहोत…  
+पण ती एक भेट माझ्या लक्षात राहिली.
+
+तुझ्याशी बोलताना काहीतरी खूप special वाटलं.
+
+I would genuinely love to know you better
+and spend more time with you. 💫`;
+
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("typeText").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeWriter,40);
+  }
+}
+
+/* final reveal */
+function showFinal(){
+  document.getElementById("finalMessage").style.display="block";
+}
+
+/* hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(14+Math.random()*24)+"px";
+  heart.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,900);
+
+</script>
+</body>
+</html>
